@@ -31,8 +31,8 @@ Carried over from Glasshouse.
 
 | Area | In scope |
 | --- | --- |
-| Models | GPT-2-style, 1–30M parameters. Architecture dial: dense baseline, LayerNorm-free or element-wise norm, weight-sparse, bilinear MLP |
-| Data | Ground-truth tasks (modular addition, induction, planted two-hop, Tracr-compiled models) and TinyStories with a word-level tokenizer of a few thousand tokens |
+| Models | GPT-2-style, 1–30M parameters |
+| Data | Ground-truth tasks (modular addition, induction, planted two-hop) and TinyStories with a word-level tokenizer of a few thousand tokens |
 | Stack | JAX on CPU as reference; Haliax and Equinox model code; Levanter as a dependency; metaljax as optional accelerator; a PyTorch lane for TransformerLens and J-lens reference cross-checks |
 | Views | Logit lens and J-lens slice views; attention, attribution and per-token loss; training-timeline scrubber; layer-structure dashboard |
 | Dictionaries | Pluggable TopK SAE, Staircase SAE, Jacobian SAE (middle-layer MLPs, experimental) and transcoder, sharing one edge-sparsity meter |
@@ -52,7 +52,7 @@ Carried over from Glasshouse.
 | 5 | Dictionaries and their edge-sparsity meter | [specs/phase-5.md](specs/phase-5.md), done at H5 on 2026-10-19 (D46) |
 | 6 | Gestures on dictionary features: name-this-direction, assert-this-edge, open-this-up, generalize-this | [specs/phase-6.md](specs/phase-6.md), done at H6 on 2026-10-23 (D53) |
 | 7 | Crystallization: crystallize-this, with modular addition in the zoo | [specs/phase-7.md](specs/phase-7.md) |
-| 8 | Self-learning ledger | Not yet written |
+| 8 | Self-learning ledger | [specs/phase-8.md](specs/phase-8.md) |
 
 Phase 4 precedes Phase 5 so nothing explanatory ships untested, and Phase 5's dictionaries precede Phase 6's gestures for the same reason: a gesture that names or connects features needs dictionaries already held to planted structure. Phase 7's crystallization comes after the gestures. A component is replaced by an explicit function only once the gestures have been tried on it: where they can say what it computes, the crystallization cites them, and where they can't, its own tests stand alone and its record says why. Each phase ends at a human gate, and nothing in the next phase starts before that gate is ruled.
 
